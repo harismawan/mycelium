@@ -3,8 +3,10 @@ kind: Ingress
 metadata:
   name: mycelium-ingress
   annotations:
-    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    axle.io/max-body-bytes: "10m"
+    axle.io/timeout: "1h"
 spec:
+  ingressClassName: axle
   rules:
     - host: mycelium.harismawan.com
       http:

@@ -14,8 +14,8 @@ COPY packages/shared/ packages/shared/
 COPY apps/web/ apps/web/
 RUN cd apps/web && bun run build
 
-# Serve with nginx
-FROM docker.io/library/nginx:alpine
-COPY --from=build /app/apps/web/dist /usr/share/nginx/html
-COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf
-EXPOSE 80
+# Serve with Axle
+FROM ghcr.io/harismawan/axle:0.1.5-standalone
+COPY --from=build --chown=65532:65532 /app/apps/web/dist /var/www/html
+COPY --chown=65532:65532 apps/web/axle.yaml /etc/axle/axle.yaml
+EXPOSE 8080

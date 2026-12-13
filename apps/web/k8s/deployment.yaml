@@ -18,7 +18,8 @@ spec:
           image: ghcr.io/harismawan/mycelium-web
           imagePullPolicy: IfNotPresent
           ports:
-            - containerPort: 80
+            - name: http
+              containerPort: 80
           resources:
             limits:
               memory: "256Mi"
@@ -29,6 +30,6 @@ spec:
           readinessProbe:
             httpGet:
               path: /
-              port: 80
+              port: http
             initialDelaySeconds: 5
             periodSeconds: 10
